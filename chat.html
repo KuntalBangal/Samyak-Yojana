@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Chatbot</title>
+
+<style>
+body { font-family: Arial; }
+
+/* Button */
+.chat-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: #bd6603;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Chatbox */
+.chat-box {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  height: 420px;
+  background: #fff;
+  border-radius: 10px;
+  display: none;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.chat-header {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  text-align: center;
+  border-radius: 10px 10px 0 0;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+.chat-message {
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 5px;
+  max-width: 80%;
+}
+
+.user {
+  background: #007bff;
+  color: white;
+  margin-left: auto;
+}
+
+.bot {
+  background: #f1f1f1;
+}
+
+/* Footer */
+.chat-footer {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #ddd;
+}
+
+.chat-footer input {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  outline: none;
+}
+
+.chat-footer button {
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  background: #007bff;
+  color: white;
+}
+
+.voice-btn {
+  background: #28a745;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Toggle Button -->
+<div class="chat-toggle" onclick="toggleChat()">
+  🎤
+</div>
+
+<!-- Chatbox -->
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">Voice Chatbot</div>
+
+  <div class="chat-body" id="chatBody"></div>
+
+  <div class="chat-footer">
+    <input type="text" id="userInput" placeholder="Type or speak...">
+    <button onclick="sendMessage()">➤</button>
+    <button class="voice-btn" onclick="startListening()">🎤</button>
+  </div>
+</div>
+
+<script>
+// Toggle
+function toggleChat() {
+  let box = document.getElementById("chatBox");
+  box.style.display = box.style.display === "flex" ? "none" : "flex";
+}
+
+// Add Message
+function addMessage(text, type) {
+  let chatBody = document.getElementById("chatBody");
+  let msg = document.createElement("div");
+  msg.classList.add("chat-message", type);
+  msg.innerText = text;
+  chatBody.appendChild(msg);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+// Send Message
+function sendMessage(text = null) {
+  let input = document.getElementById("userInput");
+  let message = text || input.value.trim();
+  if (message === "") return;
+
+  addMessage(message, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    let reply = getBotReply(message);
+    addMessage(reply, "bot");
+    speak(reply);
+  }, 500);
+}
+
+// Bot Logic
+function getBotReply(msg) {
+  msg = msg.toLowerCase();
+
+  if (msg.includes("hello")) return "Hello! How can I help you?";
+  if (msg.includes("your name")) return "I am your voice assistant.";
+  if (msg.includes("time")) return new Date().toLocaleTimeString();
+
+  return "I didn't understand that.";
+}
+
+// 🔊 Text to Speech
+function speak(text) {
+  let speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  window.speechSynthesis.speak(speech);
+}
+
+// 🎤 Speech to Text
+function startListening() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Speech Recognition not supported in this browser");
+    return;
+  }
+
+  let recognition = new SpeechRecognition();
+  recognition.lang = "en-US";
+
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    let transcript = event.results[0][0].transcript;
+    sendMessage(transcript);
+  };
+
+  recognition.onerror = function() {
+    alert("Voice recognition error");
+  };
+}
+</script>
+
+</body>
+</html>

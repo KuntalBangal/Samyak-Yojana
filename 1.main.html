@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samyak Yojana — Find Your Scheme</title>
+<link rel="icon" type="image/png" href="logo2.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="1.1_main.css">
+</head>
+<body>
+ 
+<canvas id="bg-canvas"></canvas>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+ 
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🏛</div>
+    <span class="nav-logo-text">Samyak Yojana</span>
+  </div>
+  <div class="nav-links">
+    <div class="lang-switcher">
+      <button class="lang-pill active" onclick="setLang('en',this)">EN</button>
+      <button class="lang-pill" onclick="setLang('hi',this)">हि</button>
+      <button class="lang-pill" onclick="setLang('bn',this)">বা</button>
+    </div>
+    <a href="#how">How it works</a>
+    <a href="#languages">Languages</a>
+   <a href="2.font.html"><button onclick="fetchSchemes()" class="btn-hero-primary"> Start Now →</button></a>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">
+    <span class="eyebrow-dot"></span>
+    <span id="eyebrow-text">AI-Powered Government Scheme Finder</span>
+  </div>
+  <h1 class="hero-title">
+    <span class="line-gold" id="hero-title-1">Samyak</span><br>
+    <span class="line-white" id="hero-title-2">Yojana</span>
+  </h1>
+  <p class="hero-sub" id="hero-sub">Find the right government schemes for you in seconds. Enter your profile and let AI do the work.</p>
+  <div class="hero-actions">
+   <a href="2.font.html"><button onclick="fetchSchemes()" class="btn-hero-primary"> Start Now →</button></a>
+    <a href="#how" class="btn-hero-secondary" id="hero-btn2">How it works</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+ 
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-num" data-target="500">0</div>
+    <div class="stat-label">Schemes covered</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="22">0</div>
+    <div class="stat-label">Indian languages</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="28">0</div>
+    <div class="stat-label">States & UTs</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" data-target="100">0</div>
+    <div class="stat-label">% Free to use</div>
+  </div>
+</div>
+ 
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <div class="how-header reveal">
+      <div class="section-tag">Process</div>
+      <h2 class="section-title" id="how-title">Three steps to your scheme</h2>
+      <p class="section-body" id="how-sub">No paperwork, no confusion. Just tell us about yourself and get instant AI-curated results.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <span class="step-icon">🧑</span>
+        <h3 id="step1-title">Enter your profile</h3>
+        <p id="step1-body">Share your name, age, category, state and annual income. Takes under 60 seconds.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <span class="step-icon">🤖</span>
+        <h3 id="step2-title">AI analyses eligibility</h3>
+        <p id="step2-body">Our AI cross-references hundreds of central and state-level schemes to find your best matches.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <span class="step-icon">📋</span>
+        <h3 id="step3-title">Get schemes + documents</h3>
+        <p id="step3-body">See a personalised list of schemes you qualify for, plus the exact documents needed to apply.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <span class="step-icon">🚀</span>
+        <h3 id="step4-title">Apply with confidence</h3>
+        <p id="step4-body">Direct links to official portals. No middlemen, no agents. 100% free guidance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section class="langs-section" id="languages">
+  <div class="langs-inner">
+    <div class="reveal">
+      <div class="section-tag">Multilingual</div>
+      <h2 class="section-title" id="lang-title">Speaks your language</h2>
+      <p class="section-body" style="margin:0 auto" id="lang-sub">Samyak Yojana responds in the language you choose — breaking barriers for every citizen.</p>
+    </div>
+    <div class="lang-grid reveal">
+      <div class="lang-tag featured">English</div>
+      <div class="lang-tag featured">हिंदी</div>
+      <div class="lang-tag featured">বাংলা</div>
+      <div class="lang-tag">தமிழ்</div>
+      <div class="lang-tag">తెలుగు</div>
+      <div class="lang-tag">ਪੰਜਾਬੀ</div>
+      <div class="lang-tag">मराठी</div>
+      <div class="lang-tag">ગુજરાતી</div>
+      <div class="lang-tag">ಕನ್ನಡ</div>
+      <div class="lang-tag">മലയാളം</div>
+      <div class="lang-tag">ଓଡ଼ିଆ</div>
+      <div class="lang-tag">অসমীয়া</div>
+    </div>
+  </div>
+</section>
+ 
+<br>
+<br>
+<br>
+
+<!-- CTA BANNER -->
+<div class="cta-banner reveal">
+  <h2 id="cta-title">Ready to find your schemes?</h2>
+  <p id="cta-sub">It's free, instant and AI-powered. No registration required.</p>
+ <a href="2.font.html"><button onclick="fetchSchemes()" class="btn-hero-primary"> Start Now →</button></a>
+</div>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Samyak Yojana</div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Privacy</a>
+    <a href="#">Contact</a>
+    <a href="scheme-portal.html">Portal</a>
+  </div>
+  <div class="footer-copy">© 2026 Samyak Yojana · Built for Hackathon 🚀</div>
+</footer>
+ 
+<script src="1.2_main.js">
+
+</script>
+</body>
+</html>
